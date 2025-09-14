@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учёт выполненных работ</title>
+    <style>
+        :root {
+            --bg-color: #333;
+            --text-color: #fff;
+            --accent-color: #ff0000;
+            --container-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg-color: #fff;
+                --text-color: #333;
+                --container-bg: #fff;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            background: var(--container-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #000;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #666;
+            margin-top: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        input, button {
+            padding: 10px;
+            font-size: 1.1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #b30000;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #totalPrice {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .close-button {
+            background-color: transparent;
+            border: none
+            color: #ff0000;
+            cursor: pointer;
+            font-size: 12px; /* Уменьшенный размер шрифта */
+            line-height: 1;
+            padding: 0;
+            width: 20px; /* Ширина кнопки */
+            height: 20px; /* Высота кнопки */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Учёт выполненных работ</h1>
+        <p style="color: red; font-size: 1.5em; margin-top: 4px;">Rem.Zona</p>
+
+        <div id="workSection">
+            <label for="work">Наименование работы:</label>
+            <input type="text" id="work">
+            <br>
+            <label for="price">Цена за работу:</label>
+            <input type="number" id="price">
+            <br>
+            <button onclick="addWork()">Добавить работу</button>
+
+            <h2>Список выполненных работ:</h2>
+            <ul id="workList"></ul>
+
+            <h2>Общая сумма за работы:</h2>
+            <p id="totalPrice">0</p>
+        </div>
+    </div>
+
+    <script>
+        let total = 0;
+
+        function addWork() {
+            const work = document.getElementById('work').value;
+            const price = parseFloat(document.getElementById('price').value);
+
+            if (work && !isNaN(price)) {
+                const list = document.getElementById('workList');
+                const li = document.createElement('li');
+                li.innerHTML = `${work} - ${price} <button class="close-button" onclick="removeWork(this)">X</button>`;
+                list.appendChild(li);
+
+                total += price;
+                document.getElementById('totalPrice').textContent = total.toFixed(2);
+
+                document.getElementById('work').value = '';
+                document.getElementById('price').value = '';
+            }
+        }
+
+        function removeWork(button) {
+            const li = button.parentNode;
+            const price = parseFloat(li.textContent.split('-')[1].trim());
+            total -= price;
+            document.getElementById('totalPrice').textContent = total.toFixed(2);
+            li.parentNode.removeChild(li);
+        }
+    </script>
+</body>
+</html>
